@@ -1,0 +1,182 @@
+/* Basic Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    /* Use a professional sans-serif font like 'Open Sans' or 'Lato' if imported */
+    font-family: 'Open Sans', Arial, sans-serif;
+}
+
+body {
+    background-color: #f0f2f5; /* Very light grey background for the page */
+    display: flex; /* This is key for stacking resume-containers */
+    flex-direction: column; /* Stack children (resume-containers) vertically */
+    align-items: center; /* Center resumes horizontally */
+    padding: 40px 20px; /* Overall padding for the page */
+}
+
+.resume-container {
+    width: 8.5in; /* Standard letter size width */
+    min-height: 11in; /* Allow it to grow if content is longer */
+    background-color: #fff;
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
+    padding: 40px; /* Overall padding for the content inside */
+    color: #333;
+    line-height: 1.5;
+    margin-bottom: 40px; /* Space between multiple resume containers */
+    box-sizing: border-box; /* Ensures padding and border are included in the width */
+}
+
+/* Remove the margin-bottom from the last resume-container to avoid extra space at the bottom of the page */
+.resume-container:last-of-type {
+    margin-bottom: 0;
+}
+
+
+/* Header Styling */
+.resume-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.resume-header h1 {
+    font-size: 2.2em;
+    font-weight: 700; /* Bolder */
+    margin-bottom: 5px;
+    color: #222;
+    text-transform: uppercase;
+}
+
+.resume-header .subtitle {
+    font-size: 1.1em;
+    font-weight: 600;
+    color: #555;
+    margin-bottom: 25px;
+    text-transform: uppercase;
+}
+
+.contact-info {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* Three columns */
+    gap: 5px 15px; /* Row and column gap */
+    font-size: 0.9em;
+    color: #666;
+    margin-bottom: 15px;
+    text-align: left; /* Align text within grid cells */
+}
+
+/* Specific styling for the third column to make it right-aligned like the image */
+.contact-info div:nth-child(3n) {
+    text-align: right;
+}
+
+.header-divider {
+    border: none;
+    border-top: 1px solid #ddd; /* Light grey horizontal line */
+    margin: 20px 0;
+}
+
+.resume-header .summary {
+    font-size: 0.95em;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    text-align: justify;
+}
+
+/* Main Content Section Headings */
+.resume-main-content h2 {
+    font-size: 1.2em;
+    font-weight: 700;
+    color: #222;
+    text-transform: uppercase;
+    border-bottom: 2px solid #333; /* Darker, thicker line for section titles */
+    padding-bottom: 5px;
+    margin-bottom: 20px;
+    letter-spacing: 0.05em;
+}
+
+/* Job and Education Entries */
+.job-entry, .education-entry {
+    margin-bottom: 25px;
+}
+
+.job-entry h3, .education-entry h3 {
+    font-size: 1.1em;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: #333;
+}
+
+.company-location, .university-date {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.95em;
+    margin-bottom: 3px;
+    color: #555;
+}
+
+.location-only, .date-only {
+    font-size: 0.9em;
+    color: #666;
+    margin-bottom: 5px;
+}
+
+.gpa {
+    font-weight: normal; /* To override the bold if h3 makes it bold */
+    color: #666;
+    font-size: 0.95em;
+}
+
+.job-entry ul, .skills-list ul {
+    list-style: disc; /* Standard bullet points */
+    padding-left: 20px;
+    font-size: 0.95em;
+    margin-top: 10px;
+}
+
+.job-entry ul li, .skills-list ul li {
+    margin-bottom: 5px;
+}
+
+/* Skills Section specific */
+.skills-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Two columns for skills */
+    gap: 15px;
+}
+
+.skills-list ul {
+    list-style: none; /* Remove bullets for skills, as per image */
+    padding-left: 0;
+    margin-top: 0; /* Remove top margin */
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .resume-container {
+        padding: 20px;
+        width: 100%; /* Make it full width on smaller screens */
+        min-height: auto; /* Allow height to adjust */
+        box-shadow: none; /* Remove shadow on small screens for cleaner look */
+    }
+    .contact-info {
+        grid-template-columns: 1fr; /* Stack contact info on small screens */
+        text-align: center; /* Center align all contact info items */
+        gap: 5px; /* Reduce gap when stacked */
+    }
+    /* Override specific right alignment for the third column on small screens */
+    .contact-info div:nth-child(3n) {
+        text-align: center;
+    }
+    .company-location, .university-date {
+        flex-direction: column; /* Stack company/date on small screens */
+        align-items: flex-start; /* Align items to the start (left) */
+        gap: 5px; /* Add some space between stacked items */
+    }
+    .company-location .dates, .university-date .date-only {
+        margin-top: 5px; /* Add slight margin if date is below company */
+    }
+    .skills-list {
+        grid-template-columns: 1fr; /* Stack skills on small screens */
+    }
+}
